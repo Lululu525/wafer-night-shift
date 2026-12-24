@@ -1,0 +1,28 @@
+{"time": "2026-12-25T06:49:41", "target": "lot23097", "level": "lot", "decision": "擋貨", "reason": "CNN 判 25/25 片 Edge-Ring，信心皆 1.00；抽查 W01/W13/W25 缺陷 die 比例 0.165-0.188", "by": "值班主管", "quote": "lot23097 擋貨"}
+{"time": "2026-12-25T06:49:42", "target": "lot15336", "level": "lot", "decision": "再查", "reason": "23 片中 17 片信心低於 0.90 需交給人，最低 0.364；Scratch/Edge-Loc/none 判定混雜；清單缺 W03、W22", "by": "值班主管", "quote": "lot15336 再查"}
+{"time": "2026-12-25T06:49:42", "target": "lot47499-W10", "level": "wafer", "decision": "擋貨", "reason": "CNN 判 Near-full，信心 0.999，缺陷 die 比例 0.861；依規則 Near-full 一律交給人", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:43", "target": "lot45197", "level": "lot", "decision": "放行", "reason": "CNN 判 25/25 片 none，最低信心 0.995，無警示", "by": "值班主管", "quote": "lot45197 放行"}
+{"time": "2026-12-25T06:49:51", "target": "lot47499-W01", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:52", "target": "lot47499-W02", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:52", "target": "lot47499-W03", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:52", "target": "lot47499-W04", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:53", "target": "lot47499-W05", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:53", "target": "lot47499-W06", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:53", "target": "lot47499-W07", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:53", "target": "lot47499-W08", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:54", "target": "lot47499-W09", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:54", "target": "lot47499-W11", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:54", "target": "lot47499-W12", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:55", "target": "lot47499-W13", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:55", "target": "lot47499-W14", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:56", "target": "lot47499-W15", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:56", "target": "lot47499-W16", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:56", "target": "lot47499-W17", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:56", "target": "lot47499-W18", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:57", "target": "lot47499-W19", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:57", "target": "lot47499-W20", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:57", "target": "lot47499-W21", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:58", "target": "lot47499-W22", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:58", "target": "lot47499-W23", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:58", "target": "lot47499-W24", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:49:59", "target": "lot47499-W25", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}

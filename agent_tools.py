@@ -337,10 +337,25 @@ def write_handover(notes: str = "") -> dict:
              f"- 今晚：{summary['n_lots']} 批、{summary['n_wafers']} 片；門檻 {TAU:.2f}，Near-full 一律交給人", "",
              "## 各批狀態", "", "| 批號 | 片數 | CNN 判有缺陷 | 交給人 | 異常提示 | 主管決定 |", "|---|---|---|---|---|---|"]
     undecided = []
+    df, _ = _tonight()
     for L in summary["tonight"]:
         d = last.get(L["lot"])
-        dec = f"{d['decision']}（{d['by']}）" if d else "未決定，未放行"
-        if not d:
+        wafers = df.wafer_id[df.lot == L["lot"]].tolist()
+        wdec = {w: last[w] for w in wafers if w in last}      # 逐片的決定會蓋過整批的決定
+        if wdec:
+            groups = {}
+            for w in wafers:
+                k = wdec[w]["decision"] if w in wdec else (d["decision"] if d else "未決定")
+                groups.setdefault(k, []).append(w.split("-")[-1])
+            dec = "；".join(f"{k} {len(v)} 片" + (f"（{'、'.join(v)}）" if len(v) <= 5 else "") for k, v in groups.items())
+            by = (d or next(iter(wdec.values())))["by"]
+            dec += f"（{by}）"
+            if "未決定" in groups:
+                undecided.append(f"{L['lot']} 的 {'、'.join(groups['未決定'])}")
+        elif d:
+            dec = f"{d['decision']}（{d['by']}）"
+        else:
+            dec = "未決定，未放行"
             undecided.append(L["lot"])
         lines.append(f"| {L['lot']} | {L['n_wafers']} | {L['cnn_defect_rate']:.0%} | {L['n_to_human']} | {'；'.join(L['alerts']) or '無'} | {dec} |")
     lines += ["", "## 決定紀錄", ""]
