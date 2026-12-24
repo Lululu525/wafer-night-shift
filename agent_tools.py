@@ -194,7 +194,12 @@ def _lot_table(lot: str):
 def _alerts(t: pd.DataFrame):
     hist = _history()
     rate = float((t.pred != NONE).mean())
-    cmp = dict(history_median=round(float(np.median(hist)), 3), share_of_history_lots_at_or_above=round(float((hist >= rate - 1e-9).mean()), 3))
+    cmp = dict(history_median=round(float(np.median(hist)), 3),
+               share_of_history_lots_at_or_above=round(float((hist >= rate - 1e-9).mean()), 3),
+               share_of_history_lots_fully_defective=round(float((hist >= 1 - 1e-9).mean()), 3),
+               how_to_read="歷史 lot 的缺陷比例分布兩極：一半以上的 lot 很低（中位數就是這裡的 history_median），"
+                           "但也有 share_of_history_lots_fully_defective 這麼多的 lot 整批都判有缺陷。"
+                           "share_of_history_lots_at_or_above 是「歷史上有多少比例的 lot 缺陷比例至少和這批一樣高」。")
     out = []
     if len(t) >= 5 and rate >= 0.5:
         out.append(f"CNN 判有缺陷的片數過半（{rate:.0%}，歷史 lot 中位數 {cmp['history_median']:.0%}）")
