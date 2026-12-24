@@ -50,3 +50,8 @@
 - **Claude 抽查了它回報裡的數字**（W06 0.903、W04 0.98、W17 0.987、W22 0.996、lot15336 少了 W03 和 W22），都和工具重跑的結果一致。
 - **agent 自己指出的疑點**：工具回的 `share_of_history_lots_at_or_above` 是 38.3%，它覺得這和「中位數 12%」放在一起很難解釋，就直接說它解釋不了，沒有硬編理由。這代表工具欄位的說明寫得不夠清楚（其實就是 WM-811K 有很多整批缺陷的 lot），之後要改工具的說明文字。
 - 這時相似案例庫還沒建好（等我們在自己電腦跑 `build_ref_bank.bat`），`find_similar` 會回「案例庫還沒建立」。
+
+### 建立 GitHub repo（2026-12-25 05:49）
+**我們的指令：**「去github上建立repo」
+- Claude 用瀏覽器在我們登入的 GitHub 帳號建立 `Lululu525/wafer-night-shift`（Public，沒有自動加 README），再把本地的 commit push 上去。
+- 注意：repo 是公開的，`private/answer_key.csv`（今晚的正確標籤）也在裡面，任何人打開 repo 都看得到；agent 的工具仍然不讀它。
