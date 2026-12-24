@@ -55,3 +55,9 @@
 **我們的指令：**「去github上建立repo」
 - Claude 用瀏覽器在我們登入的 GitHub 帳號建立 `Lululu525/wafer-night-shift`（Public，沒有自動加 README），再把本地的 commit push 上去。
 - 注意：repo 是公開的，`private/answer_key.csv`（今晚的正確標籤）也在裡面，任何人打開 repo 都看得到；agent 的工具仍然不讀它。
+
+### 第一階段預覽頁（2026-12-25 05:51）
+**我們的指令：**「你開系統給我看」
+- 第二階段的對話網頁還沒做，所以 Claude 先做了一頁**重播預覽**（`replay/phase1_opening.html`），排版照第二階段規劃：左邊今晚批次、中間對話、右邊建議和決定按鈕。
+- 內容是夜班 agent 05:46 的真實開場回報，一字未改；工具呼叫列表照 `night/tool_log.jsonl`。畫面標明「重播」，輸入框和決定按鈕是停用的，沒有假裝能對話。
+- Claude 用桌機（1400 寬）和手機（390 寬）各截圖檢查過版面。
