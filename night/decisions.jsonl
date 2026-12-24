@@ -26,3 +26,7 @@
 {"time": "2026-12-25T06:49:58", "target": "lot47499-W23", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
 {"time": "2026-12-25T06:49:58", "target": "lot47499-W24", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
 {"time": "2026-12-25T06:49:59", "target": "lot47499-W25", "level": "wafer", "decision": "放行", "reason": "主管決定 lot47499 除 W10 外放行", "by": "值班主管", "quote": "lot47499 W10 擋貨，其他放行"}
+{"time": "2026-12-25T06:53:01", "target": "lot47499-W11", "level": "wafer", "decision": "再查", "reason": "主管將原放行改為再查；信心低於門檻 0.90", "by": "值班主管", "quote": "W11、W12、W20、W25 改成再查"}
+{"time": "2026-12-25T06:53:01", "target": "lot47499-W12", "level": "wafer", "decision": "再查", "reason": "主管將原放行改為再查；信心低於門檻 0.90", "by": "值班主管", "quote": "W11、W12、W20、W25 改成再查"}
+{"time": "2026-12-25T06:53:02", "target": "lot47499-W20", "level": "wafer", "decision": "再查", "reason": "主管將原放行改為再查；信心低於門檻 0.90", "by": "值班主管", "quote": "W11、W12、W20、W25 改成再查"}
+{"time": "2026-12-25T06:53:02", "target": "lot47499-W25", "level": "wafer", "decision": "再查", "reason": "主管將原放行改為再查；信心低於門檻 0.90", "by": "值班主管", "quote": "W11、W12、W20、W25 改成再查"}
