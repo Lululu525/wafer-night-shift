@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 夜班組員</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:#EEECE6;color:#111}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:2px solid #111;background:#EEECE6;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.sq{width:18px;height:18px;background:#E1251B;flex:none}
+header h1{font-size:18px;margin:0;font-weight:800}
+.modes{margin-left:auto;display:flex;border:2px solid #111}
+.modes button{border:0;background:#fff;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.modes button.on{background:#111;color:#fff}
+.note{padding:8px 18px;font-size:13px;border-bottom:1px solid #c9c6be}
+.note.sim{background:#E8F1FB}.note.rep{background:#FFF3C4}
+main{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;min-height:calc(100vh - 100px)}
+aside,section{padding:14px}
+aside.left{border-right:1px solid #b9b6ae}
+aside.right{border-left:1px solid #b9b6ae}
+h2{font-size:13px;letter-spacing:.06em;color:#6b6964;margin:0 0 10px;font-weight:700}
+.lot{display:block;width:100%;text-align:left;background:#fff;border:1px solid #b9b6ae;padding:10px 12px;margin:0 0 10px;cursor:pointer;font:inherit}
+.lot.on{border:2px solid #E1251B}
+.lt{display:flex;justify-content:space-between}
+.ls{font-size:13px;color:#444;margin-top:4px}
+.lot ul{margin:6px 0 0;padding-left:18px;font-size:12px;color:#B3261E}
+.lot .dec{font-size:12px;margin-top:6px;font-weight:700}
+.chat{max-width:860px;margin:0 auto}
+.msg{display:flex;gap:10px;margin-bottom:14px}
+.msg.boss{flex-direction:row-reverse}
+.av{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:800}
+.av.night{background:#1E4D8C}.av.challenger{background:#8A3FA0}.av.boss{background:#3E6B3A}.av.sys{background:#777}
+.bub{background:#fff;border:1px solid #c9c6be;padding:10px 14px;min-width:0;flex:1 1 auto;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.msg.boss .bub{background:#E9F3E6;border-color:#b6cfb0}
+.name{font-size:12px;font-weight:700;margin-bottom:4px}
+.name.night{color:#1E4D8C}.name.challenger{color:#8A3FA0}.name.boss{color:#3E6B3A}
+.name small{font-weight:400;color:#888;margin-left:6px}
+.bub p{margin:6px 0}.bub ul{margin:4px 0;padding-left:20px}
+.bub table{border-collapse:collapse;margin:6px 0;font-size:14px;display:block;overflow-x:auto}
+.bub th,.bub td{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;white-space:nowrap}
+.tool{font-size:12px;color:#555;background:#F6F5F1;border:1px dashed #b9b6ae;padding:4px 8px;margin:3px 0}
+.tool.live::after{content:" …";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+figure{margin:0}
+figure img{max-height:190px;max-width:100%;border:1px solid #b9b6ae;display:block;background:#fff;cursor:zoom-in}
+figcaption{font-size:12px;color:#666}
+code{background:#F1EFEA;padding:1px 4px;font-size:13px}
+.composer{position:sticky;bottom:0;background:#EEECE6;padding:8px 0 4px;max-width:860px;margin:0 auto}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.sug button{font:inherit;font-size:13px;border:1px solid #111;padding:4px 10px;background:#fff;cursor:pointer}
+.input{display:flex;gap:8px}
+.input textarea{flex:1;padding:10px;border:1px solid #777;font:inherit;resize:none;height:46px}
+.input button{padding:0 16px;border:2px solid #111;background:#111;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.input button:disabled,.input textarea:disabled{opacity:.4;cursor:not-allowed}
+.card{background:#fff;border-top:3px solid #E1251B;padding:12px;margin-bottom:12px;font-size:14px}
+.big{font-size:26px;font-weight:900;color:#E1251B}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.btns button{padding:10px 8px;border:1px solid #111;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btns button:hover{background:#111;color:#fff}
+.btns button:disabled{opacity:.35;cursor:not-allowed;background:#fff;color:#111}
+.btns .wide{grid-column:1/3}
+#lotimg{width:100%;border:1px solid #b9b6ae;background:#fff;cursor:zoom-in}
+.small{font-size:12px;color:#666}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:9}
+#zoom img{max-width:95vw;max-height:95vh;background:#fff}
+.reveal table{font-size:13px}
+@media(max-width:960px){
+  main{grid-template-columns:minmax(0,1fr)}
+  section{padding:10px}
+  .av{width:30px;height:30px;font-size:13px}
+  aside.left,aside.right{border:0;border-bottom:1px solid #b9b6ae}
+  aside.left h2{display:none}
+  #lots{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .lot{flex:0 0 240px;margin:0}
+  aside.right{order:3}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="sq"></div><h1>AI 夜班組員・今晚 4 批 98 片</h1>
+  <div class="modes"><button id="mSim" class="on">模擬</button><button id="mRep">重播</button></div>
+</header>
+<div id="note" class="note sim"></div>
+<main>
+  <aside class="left"><h2>今晚的批次（點一批開始討論）</h2><div id="lots"></div></aside>
+  <section>
+    <div class="chat" id="chat"></div>
+    <div class="composer" id="composer">
+      <div class="sug" id="sug"></div>
+      <div class="input"><textarea id="txt" placeholder="以值班主管身分打字，例如：你怎麼知道？／lot47499 W10 擋貨"></textarea><button id="send">送出</button></div>
+    </div>
+  </section>
+  <aside class="right">
+    <h2>目前的建議</h2><div class="card" id="sugcard">還沒選批次。</div>
+    <h2>證據：整批晶圓圖</h2><img id="lotimg" alt="整批晶圓圖">
+    <h2 style="margin-top:14px">主管決定（對象：<span id="tgt">—</span>）</h2>
+    <div class="btns">
+      <button data-d="放行">放行</button><button data-d="擋貨">擋貨</button>
+      <button data-d="再查">再查</button><button id="chal">請質疑 agent</button>
+      <button id="hand" class="wide">寫交班報告</button>
+      <button id="rev" class="wide" disabled>揭曉正確答案</button>
+    </div>
+    <p class="small">agent 只能建議。主管沒有明確按下或說出「放行／擋貨／再查」，系統不會記錄任何決定。</p>
+  </aside>
+</main>
+<div id="zoom"><img alt=""></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+let T=null, REPLAY=null, mode="sim";
+const S={lot:null, wafer:null, waferLot:null, rec:{}, decisions:[], handover:false, busy:false};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const IM=p=>(T&&T.images&&T.images[p])||p;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=x=>(x*100).toFixed(0)+"%", f2=x=>Number(x).toFixed(2), f3=x=>Number(x).toFixed(3);
+const wn=id=>id.split("-").pop();
+
+/* ---------- markdown（很小的版本） ---------- */
+function md(src){
+  const lines=src.split("\n"); let out="", list=false, tbl=[];
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>")
+    .replace(/\[img:([^\]]+)\]/g,(m,f)=>`<figure><img src="${IM('img/'+f)}" alt="${f}"><figcaption>${f.replace(".png","")}</figcaption></figure>`);
+  const flushT=()=>{ if(!tbl.length) return; const rows=tbl.filter(r=>!/^\|[-| ]+\|$/.test(r));
+    out+="<table>"+rows.map((r,i)=>"<tr>"+r.slice(1,-1).split("|").map(c=>i?`<td>${inl(c.trim())}</td>`:`<th>${inl(c.trim())}</th>`).join("")+"</tr>").join("")+"</table>"; tbl=[]; };
+  for(const l of lines){
+    if(l.startsWith("|")){ if(list){out+="</ul>";list=false;} tbl.push(l.trim()); continue; } else flushT();
+    if(/^\s*- /.test(l)){ if(!list){out+="<ul>";list=true;} out+="<li>"+inl(l.replace(/^\s*- /,""))+"</li>"; continue; }
+    if(list){out+="</ul>";list=false;}
+    if(!l.trim()) continue;
+    if(/^\[img:/.test(l.trim())) out+=`<div class="figs">${inl(l.trim())}</div>`; else out+="<p>"+inl(l)+"</p>";
+  }
+  flushT(); if(list) out+="</ul>"; return out;
+}
+
+/* ---------- 聊天泡泡 ---------- */
+const NAMES={night:["夜","夜班 agent"],challenger:["質","質疑 agent"],boss:["主","值班主管"],sys:["系","系統"]};
+function bubble(who, html, sub=""){
+  const [a,n]=NAMES[who]; const d=document.createElement("div"); d.className="msg "+who;
+  d.innerHTML=`<div class="av ${who}">${a}</div><div class="bub"><div class="name ${who}">${n}${sub?`<small>${esc(sub)}</small>`:""}</div><div class="body">${html}</div></div>`;
+  $("#chat").appendChild(d); d.scrollIntoView({block:"end",behavior:"smooth"}); return d.querySelector(".body");
+}
+function figs(list){ return `<div class="figs">${list.map(([src,cap])=>`<figure><img src="${IM(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`; }
+
+/* ---------- 工具（第一階段同一套 agent_tools.py 的結果） ---------- */
+const TOOL_LABEL={list_lots:"正在看今晚所有批次", inspect_lot:"正在查同批晶圓", inspect_wafer:"正在用 CNN 判這一片", find_similar:"正在從訓練集找相似案例", record_decision:"正在記錄主管的決定", write_handover:"正在寫交班報告"};
+async function tool(body, name, arg){
+  const t=document.createElement("div"); t.className="tool live";
+  t.innerHTML=`🔧 ${TOOL_LABEL[name]}：<code>${name}${arg?" "+esc(arg):""}</code>`; body.appendChild(t);
+  t.scrollIntoView({block:"end"}); await sleep(380); t.classList.remove("live");
+  if(name==="list_lots") return T.list_lots;
+  if(name==="inspect_lot") return T.lots[arg] || {error:"今晚沒有這一批："+arg};
+  if(name==="inspect_wafer") return T.wafers[arg] || {error:"今晚沒有這片晶圓："+arg};
+  if(name==="find_similar") return T.similar[arg] || {error:"今晚沒有這片晶圓："+arg};
+}
+
+/* ---------- 夜班 agent 的判斷規則（只用工具結果） ---------- */
+function analyze(lot){
+  const L=T.lots[lot], ws=L.wafers, n=ws.length, tau=T.rules.threshold;
+  const nf=ws.filter(w=>w.pred==="Near-full"), low=ws.filter(w=>w.conf<tau && w.pred!=="Near-full");
+  const defHigh=ws.filter(w=>w.pred!=="none" && w.pred!=="Near-full" && w.conf>=tau);
+  const rate=L.cnn_defect_rate; let rec, per={}, why=[];
+  if(rate>=0.5 && low.length<=0.2*n && !nf.length){ rec="擋貨"; why.push(`CNN 判有缺陷 ${Math.round(rate*n)}/${n} 片，信心夠的佔多數`); }
+  else if(low.length>=0.4*n){ rec="再查"; why.push(`${low.length}/${n} 片信心低於 ${tau}，CNN 自己分不清楚`); }
+  else if(rate===0 && !low.length){ rec="放行"; why.push(`CNN 判 ${n}/${n} 片為 none，最低信心 ${f3(Math.min(...ws.map(w=>w.conf)))}`); }
+  else {
+    rec="大致放行"; nf.forEach(w=>per[wn(w.wafer_id)]="擋貨"); low.forEach(w=>per[wn(w.wafer_id)]="再查"); defHigh.forEach(w=>per[wn(w.wafer_id)]="請主管決定");
+    if(nf.length) why.push(`${nf.map(w=>wn(w.wafer_id)).join("、")} 判 Near-full，依規則交給人，建議擋貨`);
+    if(low.length) why.push(`${low.map(w=>`${wn(w.wafer_id)}（${w.pred} ${f2(w.conf)}）`).join("、")} 信心不夠，建議再查`);
+    if(defHigh.length) why.push(`${defHigh.map(w=>`${wn(w.wafer_id)}（${w.pred} ${f2(w.conf)}）`).join("、")} 過了門檻但 CNN 判有缺陷，要不要放行請主管決定`);
+  }
+  const unsure=[]; const sorted=[...ws].sort((a,b)=>a.conf-b.conf);
+  if(sorted[0].conf<tau) unsure.push(`最沒把握的是 ${wn(sorted[0].wafer_id)}（CNN 判 ${sorted[0].pred}，信心 ${f3(sorted[0].conf)}）`);
+  if(ws.every(w=>w.conf>=0.995)) unsure.push(`${n} 片信心都在 0.995 以上，太整齊，不能排除模型過度自信`);
+  return {rec, per, why, unsure, low, nf, defHigh, L};
+}
+function decFor(lot){ // 最新的決定（逐片蓋過整批）
+  const ws=T.lots[lot].wafers.map(w=>w.wafer_id), last={};
+  S.decisions.forEach(d=>last[d.target]=d.decision);
+  const g={}; ws.forEach(w=>{const k=last[w]||last[lot]||"未決定"; (g[k]=g[k]||[]).push(wn(w));});
+  return g;
+}
+function decText(lot){ const g=decFor(lot); return Object.entries(g).map(([k,v])=>`${k} ${v.length} 片`+(v.length<=5&&Object.keys(g).length>1?`（${v.join("、")}）`:"")).join("；"); }
+
+/* ---------- 畫面 ---------- */
+function renderLots(){
+  $("#lots").innerHTML=T.list_lots.tonight.map(L=>{
+    const d=decText(L.lot), a=L.alerts.map(x=>`<li>${esc(x)}</li>`).join("")||'<li style="color:#888">無警示</li>';
+    return `<button class="lot ${S.lot===L.lot?"on":""}" data-lot="${L.lot}"><div class="lt"><b>${L.lot}</b><span>${L.n_wafers} 片</span></div>
+    <div class="ls">CNN 判有缺陷 ${pct(L.cnn_defect_rate)}・交給人 ${L.n_to_human} 片</div><ul>${a}</ul>
+    <div class="dec">主管決定：${d.startsWith("未決定")&&!d.includes("；")?"未決定":esc(d)}</div></button>`;}).join("");
+  document.querySelectorAll(".lot").forEach(b=>b.onclick=()=>{ if(mode==="sim") pickLot(b.dataset.lot,true); });
+}
+function renderSide(){
+  $("#tgt").textContent=S.wafer||S.lot||"—";
+  if(!S.lot){ $("#sugcard").textContent="還沒選批次。"; $("#lotimg").removeAttribute("src"); return; }
+  const A=analyze(S.lot);
+  $("#sugcard").innerHTML=`<div class="small">${S.lot}（夜班 agent 的建議，不是決定）</div><div class="big">${A.rec}</div>`+
+    `<div style="margin:6px 0">${A.why.map(esc).join("<br>")}</div>`+(A.unsure.length?`<div style="color:#B3261E">沒把握：${A.unsure.map(esc).join("；")}</div>`:"")+
+    `<div class="small" style="margin-top:6px">主管目前的決定：${esc(decText(S.lot))}</div>`;
+  $("#lotimg").src=IM(T.lots[S.lot].lot_montage_png);
+}
+function setSug(list){ $("#sug").innerHTML=list.map(q=>`<button>${esc(q)}</button>`).join(""); document.querySelectorAll("#sug button").forEach(b=>b.onclick=()=>say(b.textContent)); }
+
+/* ---------- 夜班 agent：主動回報 ---------- */
+async function opening(){
+  const b=bubble("night","","主動回報");
+  const LL=await tool(b,"list_lots");
+  const rows=[]; let worst=null;
+  for(const L of LL.tonight){
+    const A=analyze(L.lot);
+    if(A.rec!=="放行") await tool(b,"inspect_lot",L.lot);
+    rows.push({L,A});
+  }
+  const order={"擋貨":0,"再查":1,"大致放行":2,"放行":3}; rows.sort((x,y)=>order[x.A.rec]-order[y.A.rec]);
+  worst=rows[0].L.lot;
+  let h=`<p><b>夜班開場回報</b>：今晚 ${LL.n_lots} 批、${LL.n_wafers} 片。下面的類別和信心都是 CNN 給的，今晚沒有正確標籤可以對照。</p>`;
+  rows.forEach(({L,A},i)=>{
+    h+=`<p><b>${i+1}. ${L.lot}：建議${A.rec}</b></p><ul>${A.why.map(x=>`<li>${esc(x)}</li>`).join("")}`+
+       `${L.alerts.length?`<li>警示：${esc(L.alerts.join("；"))}</li>`:""}${A.unsure.map(x=>`<li><b>沒把握</b>：${esc(x)}</li>`).join("")}</ul>`;
+  });
+  h+=`<p>以上都只是建議，我沒有記錄任何決定。<b>要不要先從 ${worst} 開始看？</b>點左邊的批次，或直接問我。</p>`;
+  b.innerHTML+=h; pickLot(worst,false);
+}
+function pickLot(lot,announce){
+  S.lot=lot; S.wafer=null; renderLots(); renderSide();
+  if(announce){ say(`先看 ${lot}`); }
+}
+
+/* ---------- 解析主管的話 ---------- */
+const DEC=["放行","擋貨","再查"];
+function parseTargets(text){
+  const lotM=text.match(/lot\d+/i), hasW=/W\d{1,2}\b/i.test(text);
+  const lot=lotM?lotM[0].toLowerCase():(hasW&&S.waferLot?S.waferLot:S.lot);
+  const ws=[...text.matchAll(/(?:lot\d+-)?W(\d{1,2})\b/gi)].map(m=>`${lot}-W${m[1].padStart(2,"0")}`);
+  return {lot, ws};
+}
+async function say(text){
+  if(S.busy||mode!=="sim") return; text=text.trim(); if(!text) return;
+  S.busy=true; $("#send").disabled=true;
+  bubble("boss",esc(text).replace(/\n/g,"<br>"));
+  try{ await respond(text); } catch(e){ bubble("sys","出錯了："+esc(e.message)); }
+  S.busy=false; $("#send").disabled=false; renderLots(); renderSide();
+}
+async function respond(text){
+  const t=text.replace(/\s+/g," ");
+  // 1) 明確的決定（可多行、可含「其他／其餘」）
+  const clauses=text.split(/[\n；;。]/).map(s=>s.trim()).filter(Boolean);
+  const decClauses=clauses.filter(c=>DEC.some(d=>c.includes(d)) && !/[？?嗎]/.test(c) && !/(建議|要不要|該不該|應該)/.test(c));
+  if(decClauses.length){ await recordDecisions(decClauses, text); return; }
+  if(/(看著辦|都可以|你決定|隨便|交給你|自己決定)/.test(t)){
+    bubble("night",md(`主管，「${t}」我沒辦法當成決定記下來。只有您明確說出**放行、擋貨或再查**（或按右邊的按鈕），我才會記錄。\n- ${S.lot?`${S.lot} 目前的決定：${decText(S.lot)}`:"目前沒有選任何批次"}\n- 我的建議是：${S.lot?analyze(S.lot).rec:"先選一批"}（只是建議）\n\n**請您回我一句就好**，例如「${S.lot||"lot23097"} 擋貨」。`)); return;
+  }
+  const {lot, ws}=parseTargets(t);
+  if(/lot\d+/i.test(t) && !T.lots[lot]){ bubble("night",md(`今晚沒有 ${lot} 這一批，我查不到。今晚的批次是：${Object.keys(T.lots).join("、")}。`)); return; }
+  if(lot && lot!==S.lot){ S.lot=lot; S.wafer=null; }
+  if(ws.length){ S.wafer=ws[0]; S.waferLot=lot; }
+  if(/(質疑|第二意見|反對|挑毛病|檢查這個建議|double check)/i.test(t)){ await challenge(); return; }
+  if(/(交班|報告)/.test(t)){ await handover(); return; }
+  if(/(機台|哪台|設備|時間點|誰造成|事件)/.test(t)){ bubble("night",md(`這個我不知道。WM-811K 沒有機台或製程紀錄，我只能給工具裡的「可能原因方向」，不能說是哪台機台或什麼事件。${S.wafer?`\n- ${wn(S.wafer)} 的可能原因方向：${T.wafers[S.wafer].possible_cause_direction}`:""}`)); return; }
+  if(/(門檻|規則|分流|為什麼要交給人)/.test(t)){ bubble("night",md(`分流規則照原專案設定：\n- 校正後信心 ≥ **${T.rules.threshold}** 才算「可自動放行」（意思是不用人工複判 CNN 的判定，不代表貨可以出）\n- CNN 判 **Near-full** 的一律交給人\n- 警示：同類缺陷 ≥3 片且 ≥20%、過半判有缺陷、出現 Near-full`)); return; }
+  if(/(相似|類似|以前|案例|歷史上)/.test(t)){ await similar(); return; }
+  if(/(同批|其他片|整批|這批|全部)/.test(t) && !ws.length){ await sameLot(); return; }
+  if(/(怎麼知道|為什麼|依據|證據|根據|確定嗎|真的嗎)/.test(t)){ await evidence(); return; }
+  if(ws.length || /(給我看|看一下|看看|這片)/.test(t)){ await showWafers(ws.length?ws:[pickKeyWafer(S.lot)]); return; }
+  if(/(優先|先看哪|順序)/.test(t)){ await priority(); return; }
+  if(/^先看 lot\d+$/.test(t) || /(這批.*(說明|情況|怎麼樣)|現在(狀況|情況))/.test(t)){ await lotBrief(); return; }
+  bubble("night",md(`這個問題我用手上的工具查不到，所以我不知道。我能查的是：\n- 某一批的判定分布（例如「同批其他片呢？」）\n- 某一片的判定、信心、晶圓圖和熱力圖（例如「W07 給我看」）\n- 訓練集裡的相似案例（例如「以前有沒有類似的？」）\n- 請質疑 agent 獨立檢查建議\n\n也可以直接下決定：「${S.lot||"lot23097"} 放行／擋貨／再查」。`));
+}
+function pickKeyWafer(lot){ const ws=[...T.lots[lot].wafers]; const nf=ws.find(w=>w.pred==="Near-full"); if(nf) return nf.wafer_id; ws.sort((a,b)=>a.conf-b.conf); return ws[0].conf<T.rules.threshold?ws[0].wafer_id:ws[0].wafer_id; }
+
+async function lotBrief(){
+  const b=bubble("night",""); const L=await tool(b,"inspect_lot",S.lot); const A=analyze(S.lot);
+  b.innerHTML+=md(`**${S.lot}：建议${A.rec}**`.replace("建议","建議")+"\n"+A.why.map(x=>"- "+x).join("\n")+(A.unsure.length?"\n"+A.unsure.map(x=>"- **沒把握**："+x).join("\n"):"")+`\n\n判定分布：${Object.entries(L.cnn_pred_counts).map(([k,v])=>`${k} ${v}`).join("、")}。要看證據可以問「你怎麼知道？」。`)+figs([[L.lot_montage_png,`${S.lot} 整批`]]);
+}
+async function sameLot(){
+  const b=bubble("night",""); const L=await tool(b,"inspect_lot",S.lot); const tau=T.rules.threshold;
+  const low=L.wafers.filter(w=>w.conf<tau), conf=L.wafers.map(w=>w.conf);
+  const missing=[]; const idx=L.wafers.map(w=>+wn(w.wafer_id).slice(1)); for(let i=1;i<=Math.max(...idx);i++) if(!idx.includes(i)) missing.push("W"+String(i).padStart(2,"0"));
+  b.innerHTML+=md(`**${S.lot} 同批 ${L.n_wafers} 片**\n- CNN 判定：${Object.entries(L.cnn_pred_counts).map(([k,v])=>`${k} ${v} 片`).join("、")}\n- 信心範圍 ${f3(Math.min(...conf))}～${f3(Math.max(...conf))}；低於 ${tau} 的有 ${low.length} 片${low.length?`：${low.slice(0,8).map(w=>`${wn(w.wafer_id)}（${w.pred} ${f2(w.conf)}）`).join("、")}${low.length>8?"…":""}`:""}\n- 歷史比較：這批 CNN 缺陷比例 ${pct(L.cnn_defect_rate)}，歷史 lot 中位數 ${pct(L.history_compare.history_median)}；歷史上有 ${pct(L.history_compare.share_of_history_lots_fully_defective)} 的 lot 整批都判有缺陷，所以「整批有缺陷」本身不算罕見\n${L.alerts.length?`- 警示：${L.alerts.join("；")}\n`:""}${missing.length?`- 清單裡沒有 ${missing.join("、")}，工具沒說原因，我不知道為什麼少了\n`:""}`)+figs([[L.lot_montage_png,`${S.lot} 整批（每片下方是 CNN 判定與信心）`]]);
+}
+async function evidence(){
+  const b=bubble("night",""); const L=await tool(b,"inspect_lot",S.lot); const A=analyze(S.lot);
+  const ws=L.wafers; let pick;
+  if(S.wafer) pick=[S.wafer];
+  else if(A.rec==="擋貨"||A.rec==="放行"){ pick=[ws[0],ws[Math.floor(ws.length/2)],ws[ws.length-1]].map(w=>w.wafer_id); }
+  else pick=[...ws].sort((a,b)=>a.conf-b.conf).slice(0,2).map(w=>w.wafer_id).concat(A.nf.map(w=>w.wafer_id)).slice(0,3);
+  const rows=[], imgs=[];
+  for(const id of pick){ const w=await tool(b,"inspect_wafer",id); rows.push(w); imgs.push([w.wafer_map_png,`${wn(id)} 晶圓圖`],[w.heatmap_png,`${wn(id)} 熱力圖`]); }
+  b.innerHTML+=md(`我的依據**全部來自 CNN**，下面是我剛查的 ${rows.length} 片：\n\n| 晶圓 | CNN 判定 | 校正後信心 | 第二可能 | 前兩名差距 | 缺陷 die 比例 | 分流 |\n|---|---|---|---|---|---|---|\n`+
+    rows.map(w=>`| ${wn(w.wafer_id)} | ${w.cnn_pred} | ${f3(w.calibrated_conf)} | ${w.top3[1].cls} ${f3(w.top3[1].prob)} | ${f3(w.margin_top1_top2)} | ${f3(w.defect_die_ratio)} | ${w.route} |`).join("\n")+
+    `\n\n- 熱力圖是模型判斷時注意的位置，不保證缺陷就在那裡，請對照晶圓圖看。\n- 可能原因方向：${[...new Set(rows.map(w=>w.possible_cause_direction))].join("；")}（WM-811K 沒有機台資料，只是方向）\n- 「可自動放行」只是分流用語，不代表貨可以出。`)+figs(imgs);
+}
+async function showWafers(ids){
+  const b=bubble("night",""); const imgs=[]; let txt="";
+  for(const id of ids.slice(0,4)){ const w=await tool(b,"inspect_wafer",id); if(w.error){ txt+=`- ${w.error}\n`; continue; }
+    txt+=`- **${id}**：CNN 判 ${w.cnn_pred}，校正後信心 ${f3(w.calibrated_conf)}；前三：${w.top3.map(x=>`${x.cls} ${f3(x.prob)}`).join("、")}；${w.route}（${w.route_reason}）；缺陷 die 比例 ${f3(w.defect_die_ratio)}\n`;
+    imgs.push([w.wafer_map_png,`${wn(id)} 晶圓圖`],[w.heatmap_png,`${wn(id)} 熱力圖`]); }
+  b.innerHTML+=md(txt+"\n要看訓練集裡最像的案例，可以問「以前有沒有類似的？」")+figs(imgs);
+}
+async function similar(){
+  const id=S.wafer||pickKeyWafer(S.lot); S.wafer=id; const b=bubble("night",""); const s=await tool(b,"find_similar",id);
+  const v=Object.entries(s.label_votes).map(([k,c])=>`${k} ${c} 片`).join("、");
+  b.innerHTML+=md(`**${id}** 在訓練集案例庫（${s.bank_size} 片）裡最像的 5 片：${v}。\n- 相似度 ${f3(s.similar[s.similar.length-1].similarity)}～${f3(s.similar[0].similarity)}\n- 要注意：相似度是用同一個 CNN 的特徵算的，**不算獨立驗證**；標籤是訓練集的正確標籤。`)+figs([[s.similar_montage_png,`${wn(id)} 與訓練集最像的 5 片`]]);
+}
+async function priority(){
+  const b=bubble("night",""); const items=[];
+  for(const lot of Object.keys(T.lots)){ const g=decFor(lot); const L=await tool(b,"inspect_lot",lot);
+    L.wafers.forEach(w=>{ const d=(S.decisions.slice().reverse().find(x=>x.target===w.wafer_id||x.target===lot)||{}).decision; if(d==="再查"||(!d&&w.conf<T.rules.threshold)) items.push(w); }); }
+  items.sort((a,b)=>a.conf-b.conf);
+  b.innerHTML+=md(items.length?`建議的複判順序（信心由低到高，只是建議）：\n`+items.slice(0,10).map((w,i)=>`- ${i+1}. ${w.wafer_id}：${w.pred} ${f3(w.conf)}`).join("\n")+(items.length>10?`\n- …共 ${items.length} 片`:""):"目前沒有要再查的片。");
+}
+
+/* ---------- 記錄決定 ---------- */
+async function recordDecisions(clauses, quote){
+  const b=bubble("night",""); const done=[];
+  for(const c of clauses){
+    const {lot, ws}=parseTargets(c); if(!lot||!T.lots[lot]){ b.innerHTML+=md(`- 「${c}」裡沒有我認得的批號，沒有記錄。`); continue; }
+    const mainDec=DEC.find(d=>c.includes(d));
+    const m=c.match(/(其他|其餘|剩下)[^，,]*?(放行|擋貨|再查)/); const restDec=m?m[2]:null;
+    // 「W10 擋貨，其他放行」：片號跟第一個決定，其餘跟後面的決定
+    const firstDec=restDec? DEC.find(d=>c.split(/其他|其餘|剩下/)[0].includes(d)) : mainDec;
+    if(ws.length) S.waferLot=lot;
+    for(const w of ws){ if(!T.wafers[w]){ b.innerHTML+=md(`- 今晚沒有 ${w}，沒有記錄。`); continue; } await rec(b,w,firstDec,c); done.push(`${w} ${firstDec}`); }
+    if(!ws.length){ await rec(b,lot,mainDec,c); done.push(`${lot} ${mainDec}`); }
+    if(restDec){ const rest=T.lots[lot].wafers.map(w=>w.wafer_id).filter(w=>!ws.includes(w)); for(const w of rest) S.decisions.push({time:new Date().toLocaleTimeString(),target:w,decision:restDec,by:"值班主管",quote:c});
+      await tool(b,"record_decision",`${lot} 其餘 ${rest.length} 片 → ${restDec}`); done.push(`${lot} 其餘 ${rest.length} 片 ${restDec}`); }
+  }
+  save();
+  // 記完之後，若和規則衝突就提醒（不改決定）
+  const warn=[];
+  for(const lot of Object.keys(T.lots)){ const last={}; S.decisions.forEach(d=>last[d.target]=d.decision);
+    T.lots[lot].wafers.forEach(w=>{ const d=last[w.wafer_id]||last[lot]; if(d==="放行"){ if(w.pred==="Near-full") warn.push(`${w.wafer_id} 判 Near-full（${f3(w.conf)}）`); else if(w.conf<T.rules.threshold) warn.push(`${w.wafer_id} 信心 ${f3(w.conf)} 低於門檻`); else if(w.pred!=="none") warn.push(`${w.wafer_id} 過門檻但 CNN 判 ${w.pred}`); } }); }
+  if(warn.length){ S.waferLot=warn[0].split("-")[0]; S.lot=S.waferLot; }
+  b.innerHTML+=md(`已照原話記錄：\n${done.map(x=>"- "+x).join("\n")}`+(warn.length?`\n\n**提醒（決定不變）**：放行的片裡有 ${warn.length} 片和分流規則或 CNN 判定不一致：\n${warn.slice(0,8).map(x=>"- "+x).join("\n")}${warn.length>8?"\n- …":""}\n\n要不要改？直接說片號和決定就好。`:"")+"\n\n要結束值班時，按右邊「寫交班報告」。");
+}
+async function rec(b,target,decision,quote){ await tool(b,"record_decision",`${target} ${decision}`); S.decisions.push({time:new Date().toLocaleTimeString(),target,decision,by:"值班主管",quote}); }
+document.querySelectorAll(".btns [data-d]").forEach(btn=>btn.onclick=()=>{
+  if(mode!=="sim"||!S.lot) return; const t=S.wafer||S.lot; say(`${t.replace(S.lot+"-",S.lot+" ")} ${btn.dataset.d}`); });
+
+/* ---------- 質疑 agent：只拿到建議本身，自己重查 ---------- */
+async function challenge(){
+  if(!S.lot) return; const A=analyze(S.lot), recTxt=`${S.lot} 建議${A.rec}`;
+  bubble("sys",esc(`轉交質疑 agent，只給它這一句建議：「${recTxt}」。它看不到夜班 agent 的推理。`));
+  const b=bubble("challenger","","獨立查證");
+  const L=await tool(b,"inspect_lot",S.lot); const ws=L.wafers, tau=T.rules.threshold;
+  const pick=[...new Set([ws[0],ws[Math.floor(ws.length/2)],ws[ws.length-1],[...ws].sort((a,b)=>a.conf-b.conf)[0]].map(w=>w.wafer_id))].slice(0,3);
+  const ins=[]; for(const id of pick) ins.push(await tool(b,"inspect_wafer",id));
+  const simId=[...ws].sort((a,b)=>a.conf-b.conf)[0].wafer_id; const sim=await tool(b,"find_similar",simId);
+  const pro=[], con=[];
+  const low=ws.filter(w=>w.conf<tau), nf=ws.filter(w=>w.pred==="Near-full"), def=ws.filter(w=>w.pred!=="none");
+  const votesNone=sim.label_votes.none||0;
+  if(A.rec==="擋貨"){ pro.push(`CNN 判有缺陷 ${def.length}/${ws.length} 片`); if(ins.every(w=>w.margin_top1_top2>0.5)) pro.push(`抽看 ${pick.map(wn).join("、")}，前兩名差距都大於 0.5`);
+    if(votesNone) con.push(`${wn(simId)} 的相似案例有 ${votesNone} 片是 none`); else pro.push(`${wn(simId)} 的相似案例沒有 none（${Object.entries(sim.label_votes).map(([k,v])=>k+" "+v).join("、")}）`);
+    if(L.history_compare.share_of_history_lots_fully_defective>0.2) con.push(`歷史上 ${pct(L.history_compare.share_of_history_lots_fully_defective)} 的 lot 整批都判有缺陷，「整批有缺陷」本身不算罕見`);
+    if(ws.every(w=>w.conf>=0.995)) con.push("每片信心都接近 1.00，太整齊，只有 CNN 一個來源"); }
+  else if(A.rec==="再查"){ pro.push(`${low.length}/${ws.length} 片信心低於 ${tau}`); const m=ins.filter(w=>w.margin_top1_top2<0.2); if(m.length) pro.push(`${m.map(w=>wn(w.wafer_id)).join("、")} 前兩名差距小於 0.2`);
+    const hiDef=ws.filter(w=>w.conf>=tau&&w.pred!=="none"); if(hiDef.length) con.push(`有 ${hiDef.length} 片高信心判有缺陷（${hiDef.map(w=>wn(w.wafer_id)+" "+w.pred).join("、")}），如果整批只是「再查」，這幾片要優先看`);
+    con.push(`再查的成本是 ${low.length} 片以上要人看`); }
+  else { if(nf.length) pro.push(`${nf.map(w=>wn(w.wafer_id)).join("、")} 判 Near-full，有被排除在放行之外`); else if(A.rec==="放行") pro.push(`CNN 判 ${ws.length}/${ws.length} 片為 none，最低信心 ${f3(Math.min(...ws.map(w=>w.conf)))}`);
+    if(low.length) pro.push(`${low.length} 片信心不足，有被列入再查`);
+    const hiDef=ws.filter(w=>w.conf>=tau&&w.pred!=="none"&&w.pred!=="Near-full"); if(hiDef.length) con.push(`${hiDef.map(w=>`${wn(w.wafer_id)}（${w.pred} ${f2(w.conf)}）`).join("、")} 高信心判有缺陷，若放行等於讓 CNN 認為有缺陷的片出去`);
+    if(sim.label_votes && !votesNone && simId) con.push(`最沒把握的 ${wn(simId)}，相似案例全是有缺陷的（${Object.entries(sim.label_votes).map(([k,v])=>k+" "+v).join("、")}）`); }
+  const k=con.length; con.push("find_similar 用的是同一個 CNN 的特徵，不算獨立驗證");
+  const verdict=k===0?"同意":(k>=3&&A.rec!=="擋貨"?"不同意":"部分同意");
+  b.innerHTML+=md(`**結論：${verdict}**\n\n**我查了**：inspect_lot ${S.lot}；inspect_wafer ${pick.map(wn).join("、")}；find_similar ${wn(simId)}\n\n**支持的證據**\n${pro.map(x=>"- "+x).join("\n")||"- 沒有找到"}\n\n**反對或不確定的地方**\n${con.map(x=>"- "+x).join("\n")}\n\n**如果是我，會建議主管**：${verdict==="同意"?"照建議處理即可":"照建議方向處理，但先請人目視上面列出的片再定案"}。（只是建議，由主管決定。）`)+figs([[sim.similar_montage_png,`${wn(simId)} 的相似案例`]]);
+}
+
+/* ---------- 交班報告與揭曉 ---------- */
+async function handover(){
+  const b=bubble("night",""); await tool(b,"write_handover");
+  const lots=T.list_lots.tonight; let undec=[];
+  let h=`**夜班交班報告**\n\n| 批號 | 片數 | CNN 判有缺陷 | 交給人 | 主管決定 |\n|---|---|---|---|---|\n`;
+  lots.forEach(L=>{ const d=decText(L.lot); if(d.includes("未決定")) undec.push(L.lot); h+=`| ${L.lot} | ${L.n_wafers} | ${pct(L.cnn_defect_rate)} | ${L.n_to_human} | ${d} |\n`; });
+  h+=`\n- 決定紀錄共 ${S.decisions.length} 筆，每筆都有主管原話`;
+  if(undec.length) h+=`\n- **尚待處理**：${undec.join("、")} 有片沒有主管決定，維持原狀、未放行`;
+  const re=[]; lots.forEach(L=>{ const g=decFor(L.lot); if(g["再查"]) re.push(`${L.lot} 再查 ${g["再查"].length} 片`); }); if(re.length) h+=`\n- 待人工複判：${re.join("、")}`;
+  h+=`\n- 今晚所有類別都是 CNN 判定；可能原因只是方向，沒有機台資料`;
+  b.innerHTML+=md(h); S.handover=true; $("#rev").disabled=false;
+  bubble("sys","交班報告完成。現在可以按右邊「揭曉正確答案」。");
+}
+function judge(d,label){ if(d==="再查"||d==="請主管決定") return "保留"; if(d==="未決定") return "未決定"; const bad=label!=="none"; if(d==="擋貨") return bad?"對":"錯"; return bad?"錯":"對"; }
+async function reveal(){
+  if(!S.handover) return;
+  let ans; try{ ans=await (await fetch("answers.json")).json(); }catch(e){ bubble("sys","讀不到答案檔。"); return; }
+  const last={}; S.decisions.forEach(d=>last[d.target]=d.decision);
+  const cnt=()=>({對:0,錯:0,保留:0,未決定:0}); const H=cnt(), A=cnt(), wrong=[]; let cnnOK=0, n=0; const per=[];
+  for(const lot of Object.keys(T.lots)){ const an=analyze(lot), h2=cnt(), a2=cnt(); let ok=0;
+    for(const w of T.lots[lot].wafers){ const id=w.wafer_id, lab=ans[id]; n++; if(w.pred===lab){cnnOK++;ok++;}
+      const hd=last[id]||last[lot]||"未決定"; const ad=an.per[wn(id)]||({"擋貨":"擋貨","再查":"再查","放行":"放行","大致放行":"放行"})[an.rec];
+      const hj=judge(hd,lab), aj=judge(ad,lab); H[hj]++; h2[hj]++; A[aj]++; a2[aj]++;
+      if(hj==="錯"||aj==="錯") wrong.push(`${id}：正確是 ${lab}，CNN 判 ${w.pred}；agent ${ad}（${aj}），主管 ${hd}（${hj}）`); }
+    per.push(`| ${lot} | ${ok}/${T.lots[lot].wafers.length} | ${a2.對}／${a2.錯}／${a2.保留} | ${h2.對}／${h2.錯}／${h2.保留}${h2.未決定?`（未決定 ${h2.未決定}）`:""} |`); }
+  bubble("sys",`<div class="reveal">${md(`**揭曉**（這時才讀取答案檔）\n\n判法：有缺陷的片擋貨＝對、放行＝錯；none 的片放行＝對、擋貨＝錯；再查＝保留。\n\n| 批號 | CNN 類別判對 | 夜班 agent 對／錯／保留 | 主管 對／錯／保留 |\n|---|---|---|---|\n${per.join("\n")}\n\n**合計 ${n} 片**：CNN 判對 ${cnnOK}；夜班 agent 對 ${A.對}、錯 ${A.錯}、保留 ${A.保留}；主管 對 ${H.對}、錯 ${H.錯}、保留 ${H.保留}${H.未決定?`、未決定 ${H.未決定}`:""}\n\n${wrong.length?"**判錯的片**\n"+wrong.map(x=>"- "+x).join("\n"):"沒有判錯的片。"}`)}</div>`);
+}
+
+/* ---------- 重播模式：第一階段真實紀錄 ---------- */
+async function replay(){
+  $("#chat").innerHTML=""; for(const m of REPLAY){ if(mode!=="rep") return;
+    const b=bubble(m.who,"",m.time); (m.tools||[]).forEach(t=>{ const d=document.createElement("div"); d.className="tool"; d.innerHTML="🔧 "+esc(t); b.appendChild(d); });
+    b.innerHTML+=md(m.text); await sleep(250); }
+}
+
+/* ---------- 存檔（同一個瀏覽器才看得到） ---------- */
+function save(){ try{ localStorage.setItem("nightshift_decisions",JSON.stringify(S.decisions)); }catch(e){} }
+
+/* ---------- 模式切換 ---------- */
+function setMode(m){
+  mode=m; $("#mSim").classList.toggle("on",m==="sim"); $("#mRep").classList.toggle("on",m==="rep");
+  const n=$("#note");
+  if(m==="sim"){ n.className="note sim"; n.innerHTML="<b>模擬模式</b>：夜班 agent 和質疑 agent 是<b>規則式程式</b>，不是大型語言模型。每個數字都來自第一階段同一套工具（CNN 現場判定、訓練集相似案例），工具裡沒有正確標籤；看不懂的問題它會說不知道。";
+    $("#txt").disabled=false; $("#send").disabled=false; $("#composer").style.display=""; $("#chat").innerHTML=""; S.decisions=[]; S.handover=false; $("#rev").disabled=true; renderLots(); opening(); }
+  else { n.className="note rep"; n.innerHTML="<b>重播</b>：第一階段真實紀錄（2026-12-25），夜班 agent 和質疑 agent 是全新開的 Claude subagent，只能用工具、看不到答案。主管的話有標明是誰打的。內容一字未改的完整版在 COLLAB_LOG。";
+    $("#composer").style.display="none"; replay(); }
+}
+$("#mSim").onclick=()=>setMode("sim"); $("#mRep").onclick=()=>setMode("rep");
+$("#send").onclick=()=>{ const v=$("#txt").value; $("#txt").value=""; say(v); };
+$("#txt").addEventListener("keydown",e=>{ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); $("#send").click(); } });
+$("#chal").onclick=()=>{ if(mode==="sim"&&S.lot) say(`請質疑 agent 檢查 ${S.lot} 的建議`); };
+$("#hand").onclick=()=>{ if(mode==="sim") say("寫交班報告"); };
+$("#rev").onclick=()=>reveal();
+const z=$("#zoom"); document.addEventListener("click",e=>{ if(e.target.tagName==="IMG"&&e.target.closest("figure,aside.right")){ z.querySelector("img").src=e.target.src; z.style.display="flex"; } else if(e.target===z||e.target.parentNode===z) z.style.display="none"; });
+setSug(["你怎麼知道？","同批其他片呢？","以前有沒有類似的？"]);
+Promise.all([fetch("tools_data.json").then(r=>r.json()),fetch("replay.json").then(r=>r.json())]).then(([t,r])=>{ T=t; REPLAY=r; setMode("sim"); })
+  .catch(e=>{ $("#chat").textContent="資料載入失敗："+e.message; });
+</script>
+</body>
+</html>
