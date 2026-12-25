@@ -249,7 +249,11 @@ async function respond(text){
   // 1) 明確的決定（可多行、可含「其他／其餘」）
   const clauses=text.split(/[\n；;。]/).map(s=>s.trim()).filter(Boolean);
   const decClauses=clauses.filter(c=>DEC.some(d=>c.includes(d)) && !/[？?嗎]/.test(c) && !/(建議|要不要|該不該|應該)/.test(c));
-  if(decClauses.length){ await recordDecisions(decClauses, text); return; }
+  if(decClauses.length){
+    const neg=decClauses.filter(c=>/(不要|先別|別|不能|不可以|暫時不|先不|還不|不用)\s*(放行|擋貨|再查)/.test(c));
+    if(neg.length){ bubble("night",md(`「${neg.join("；")}」聽起來是**不要**做某件事，不是一個明確的決定，所以我沒有記錄。\n\n請直接說要哪一個：放行、擋貨或再查，例如「${S.lot||"lot23097"} 再查」。`)); return; }
+    confirmCard(decClauses, text); return;
+  }
   if(/(看著辦|都可以|你決定|隨便|交給你|自己決定)/.test(t)){
     bubble("night",md(`主管，「${t}」我沒辦法當成決定記下來。只有您明確說出**放行、擋貨或再查**（或按右邊的按鈕），我才會記錄。\n- ${S.lot?`${S.lot} 目前的決定：${decText(S.lot)}`:"目前沒有選任何批次"}\n- 我的建議是：${S.lot?analyze(S.lot).rec:"先選一批"}（只是建議）\n\n**請您回我一句就好**，例如「${S.lot||"lot23097"} 擋貨」。`)); return;
   }
@@ -311,6 +315,18 @@ async function priority(){
     L.wafers.forEach(w=>{ const d=(S.decisions.slice().reverse().find(x=>x.target===w.wafer_id||x.target===lot)||{}).decision; if(d==="再查"||(!d&&w.conf<T.rules.threshold)) items.push(w); }); }
   items.sort((a,b)=>a.conf-b.conf);
   b.innerHTML+=md(items.length?`建議的複判順序（信心由低到高，只是建議）：\n`+items.slice(0,10).map((w,i)=>`- ${i+1}. ${w.wafer_id}：${w.pred} ${f3(w.conf)}`).join("\n")+(items.length>10?`\n- …共 ${items.length} 片`:""):"目前沒有要再查的片。");
+}
+
+/* ---------- 確認卡：疑似決定先確認，主管按下才寫入 ---------- */
+function confirmCard(clauses, quote){
+  return new Promise(res=>{
+    const lines=clauses.map(c=>{ const {lot,ws}=parseTargets(c); const m=c.match(/(其他|其餘|剩下)[^，,]*?(放行|擋貨|再查)/);
+      if(m){ const first=DEC.find(d=>c.split(/其他|其餘|剩下/)[0].includes(d)); return `- ${lot} ${ws.map(wn).join("、")}：${first}\n- ${lot} 其餘片：${m[2]}`; }
+      const d=DEC.find(x=>c.includes(x)); return `- ${ws.length?lot+" "+ws.map(wn).join("、"):lot}：${d}`; }).join("\n");
+    const b=bubble("night",md(`我聽到的是下面的決定，**確認後才會寫入紀錄**：\n${lines}`)+`<div class="btns" style="max-width:360px"><button class="ok">確認寫入</button><button class="no">取消</button></div>`);
+    b.querySelector(".ok").onclick=async()=>{ b.querySelectorAll("button").forEach(x=>x.disabled=true); S.busy=true; await recordDecisions(clauses, quote); S.busy=false; renderLots(); renderSide(); res(); };
+    b.querySelector(".no").onclick=()=>{ b.querySelectorAll("button").forEach(x=>x.disabled=true); bubble("night","好，沒有記錄。"); res(); };
+  });
 }
 
 /* ---------- 記錄決定 ---------- */
